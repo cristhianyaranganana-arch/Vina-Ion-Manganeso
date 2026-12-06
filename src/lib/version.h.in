@@ -1,0 +1,21 @@
+/*
+
+  Vina-Ion-Manganeso - single-source version header (plan maestro V2, §5.1)
+
+  Copyright (c) 2026, Vina-Ion-Manganeso developers
+  Licensed under the Apache License, Version 2.0.
+
+  This header is GENERATED from src/lib/version.h.in by CMake (VERSION file
+  read at configure time) and must not be edited directly. The direct g++
+  build (scripts/build_sandbox.sh) generates it from the VERSION file too,
+  so both build paths share ONE version string. Until 1.1.7-i the version
+  appeared as v1.1.6 in the binary banner, 1.1.7-dev in the governance docs
+  and v1.0.0 in the citation banner (three sources of truth).
+
+*/
+#ifndef VINA_ION_MANGANESO_VERSION_H
+#define VINA_ION_MANGANESO_VERSION_H
+
+#define VINA_ION_MANGANESO_VERSION "@VINA_VERSION@"
+
+#endif
