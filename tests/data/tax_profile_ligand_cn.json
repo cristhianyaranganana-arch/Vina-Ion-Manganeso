@@ -1,0 +1,10 @@
+{
+  "_comment": "F5 (D6) fixture profile: explicit ligand CN target. Only LIGAND donors count toward it: flexible receptor donors neither fill nor deplete a ligand-specific target.",
+  "sites": [
+    {
+      "element": "Mn",
+      "description": "F5 explicit ligand CN target fixture",
+      "ligand_cn_target": 1
+    }
+  ]
+}

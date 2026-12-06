@@ -1,0 +1,6 @@
+REMARK  Vina-Ion-Metal F5 fixture: donor O beyond the shell, H-bonding the coordinating water
+ROOT
+ATOM      1  O   UNL     1       5.400   0.000   0.000  1.00  0.00    -0.400 OA
+ATOM      2  C   UNL     1       6.500   0.000   0.000  1.00  0.00     0.100 C
+ENDROOT
+TORSDOF 0

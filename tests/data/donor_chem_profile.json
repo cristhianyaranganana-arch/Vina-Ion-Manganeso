@@ -1,0 +1,15 @@
+{
+  "_comment": "F4 (D5) fixture profile: per-donor-class distances deliberately different from the Mn element defaults (d_O 2.15, d_N 2.20, d_S 2.45). Used with tests/data/donor_chem_* to prove that the ligand donor chemistry comes from the Meeko REMARK SMILES graph.",
+  "sites": [
+    {
+      "element": "Mn",
+      "description": "F4 donor-chemistry fixture profile",
+      "d_carboxylate_O": 1.80,
+      "d_hydroxyl_O": 1.80,
+      "d_phosphate_O": 1.80,
+      "d_imidazole_N": 1.90,
+      "d_carbonyl_O": 1.70,
+      "d_thiol_S": 2.30
+    }
+  ]
+}

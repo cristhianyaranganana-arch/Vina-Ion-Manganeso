@@ -1,0 +1,7 @@
+REMARK  Vina-Ion-Metal F5 fixture: ether without SMILES records (element fallback)
+ROOT
+ATOM      1  C   UNL     1       0.000   3.300   0.000  1.00  0.00     0.100 C
+ATOM      2  O   UNL     1       0.000   2.150   0.000  1.00  0.00    -0.400 OA
+ATOM      3  C   UNL     1       0.000   1.000   0.000  1.00  0.00     0.100 C
+ENDROOT
+TORSDOF 0

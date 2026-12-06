@@ -1,0 +1,9 @@
+REMARK  Vina-Ion-Metal test fixture: two Mn2+ ions 40 A apart
+REMARK  F1/D1 multi-site coordinate attribution regression data
+ATOM      1  MN  MN  A 500      10.000  10.000  10.000  1.00  0.00     2.000 Mn
+ATOM      2  OD1 ASP A  20      12.100  10.000  10.000  1.00  0.00     0.000 OA
+ATOM      3  OD2 ASP A  20      10.000  12.200  10.000  1.00  0.00     0.000 OA
+ATOM      4  NE2 HIS A  21      10.000  10.000  12.300  1.00  0.00     0.000 NA
+ATOM      5  MN  MN  B 500      50.000  10.000  10.000  1.00  0.00     2.000 Mn
+ATOM      6  OD1 ASP B 120      50.000   8.000  10.000  1.00  0.00     0.000 OA
+ATOM      7  NE2 HIS B 121      50.000  10.000   7.600  1.00  0.00     0.000 NA

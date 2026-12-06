@@ -1,0 +1,6 @@
+REMARK  Vina-Ion-Metal F5 fixture: thiol with S at 1.5 A (severe overlap)
+ROOT
+ATOM      1  C   UNL     1       2.500   0.000   0.000  1.00  0.00     0.100 C
+ATOM      2  S   UNL     1       1.500   0.000   0.000  1.00  0.00    -0.200 SA
+ENDROOT
+TORSDOF 0

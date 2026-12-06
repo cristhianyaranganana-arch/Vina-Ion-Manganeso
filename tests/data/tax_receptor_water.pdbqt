@@ -1,0 +1,3 @@
+REMARK  Vina-Ion-Metal F5 fixture: Mn + coordinating water
+ATOM      1  MN  MN  A 700       0.000   0.000   0.000  1.00  0.00     2.000 Mn
+ATOM      2  O   HOH A 801       2.200   0.000   0.000  1.00  0.00    -0.650 OA

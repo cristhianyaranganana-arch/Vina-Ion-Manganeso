@@ -1,0 +1,10 @@
+{
+  "_comment": "F6 fixture profile: d_hydroxyl_O 2.30 must beat the ion-level class default 2.17.",
+  "sites": [
+    {
+      "element": "Mn",
+      "description": "F6 class-target precedence fixture",
+      "d_hydroxyl_O": 2.30
+    }
+  ]
+}

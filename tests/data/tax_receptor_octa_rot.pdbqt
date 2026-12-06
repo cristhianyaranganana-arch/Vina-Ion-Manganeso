@@ -1,0 +1,8 @@
+REMARK  Vina-Ion-Metal F5 fixture: perfect octahedral sphere rigidly rotated (37.0 deg about (1,2,3))
+ATOM      1  MN  MN  A 700       0.000   0.000   0.000  1.00  0.00     2.000 Mn
+ATOM      2  OD1 ASP A  10       1.748   1.099  -0.599  1.00  0.00    -0.550 OA
+ATOM      3  OD1 ASP A  11      -1.748  -1.099   0.599  1.00  0.00    -0.550 OA
+ATOM      4  OD1 ASP A  12      -0.976   1.841   0.531  1.00  0.00    -0.550 OA
+ATOM      5  OD1 ASP A  13       0.976  -1.841  -0.531  1.00  0.00    -0.550 OA
+ATOM      6  OD1 ASP A  14       0.784  -0.160   1.995  1.00  0.00    -0.550 OA
+ATOM      7  OD1 ASP A  15      -0.784   0.160  -1.995  1.00  0.00    -0.550 OA

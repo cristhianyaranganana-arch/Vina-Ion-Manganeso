@@ -1,0 +1,11 @@
+REMARK  Vina-Ion-Metal F5 fixture: acetate; -O at (0,2.15,0), =O beyond the shell
+REMARK SMILES CC(=O)[O-]
+REMARK SMILES IDX 1 1 2 2 3 3 4 4
+REMARK H PARENT
+ROOT
+ATOM      1  C   UNL     1       0.000   4.800   0.000  1.00  0.00     0.063 C
+ATOM      2  C   UNL     1       0.000   3.300   0.000  1.00  0.00     0.038 C
+ATOM      3  O   UNL     1       0.610   4.360   0.000  1.00  0.00    -0.550 OA
+ATOM      4  O   UNL     1       0.000   2.150   0.000  1.00  0.00    -0.550 OA
+ENDROOT
+TORSDOF 0

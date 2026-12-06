@@ -1,0 +1,12 @@
+REMARK SMILES c1c[nH]cn1
+REMARK SMILES IDX 4 1 5 2 1 3 2 4 3 5
+REMARK H PARENT 3 6
+ROOT
+ATOM      1  C   UNL     1       2.973   1.101   0.137  1.00  0.00    +0.196 A 
+ATOM      2  N   UNL     1       2.210   0.000   0.000  1.00  0.00    -0.245 NA
+ATOM      3  C   UNL     1       0.926   0.403   0.060  1.00  0.00    +0.130 A 
+ATOM      4  C   UNL     1       0.912   1.773   0.237  1.00  0.00    +0.104 A 
+ATOM      5  N   UNL     1       2.191   2.193   0.283  1.00  0.00    -0.351 N 
+ATOM      6  H   UNL     1       2.574   3.154   0.404  1.00  0.00    +0.167 HD
+ENDROOT
+TORSDOF 0

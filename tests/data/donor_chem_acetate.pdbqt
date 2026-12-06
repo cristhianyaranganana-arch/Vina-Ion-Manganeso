@@ -1,0 +1,10 @@
+REMARK SMILES CC(=O)[O-]
+REMARK SMILES IDX 1 1 2 2 3 3 4 4
+REMARK H PARENT
+ROOT
+ATOM      1  C   UNL     1      -0.105   0.909  -0.746  1.00  0.00    +0.063 C 
+ATOM      2  C   UNL     1       1.369   0.990  -0.489  1.00  0.00    +0.038 C 
+ATOM      3  O   UNL     1       2.000   0.000   0.000  1.00  0.00    -0.550 OA
+ATOM      4  O   UNL     1       2.031   2.177  -0.800  1.00  0.00    -0.550 OA
+ENDROOT
+TORSDOF 0

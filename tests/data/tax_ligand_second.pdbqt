@@ -1,0 +1,6 @@
+REMARK  Vina-Ion-Metal F5 fixture: donor O at 4.0 A (proximity only)
+ROOT
+ATOM      1  O   UNL     1       0.000   4.000   0.000  1.00  0.00    -0.400 OA
+ATOM      2  C   UNL     1       0.000   5.100   0.000  1.00  0.00     0.100 C
+ENDROOT
+TORSDOF 0
