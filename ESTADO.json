@@ -1,0 +1,38 @@
+{
+  "version_codigo": "1.1.7-i (Vina-Ion-Manganeso, plan maestro V2)",
+  "hash_zip_base": "7d8e3c5962d821dbcd10ddc4555303135a19cd4f868bee938eeefe8eaa039a7c",
+  "hash_zip_datos": "904f55122bc97f0fa72c2e8424b8a996b2749f094e30945ca9ba6268b538c00f",
+  "hash_codigo_base": "75dc2eff2694ba706120878b6f1e90ac815afa690538209b30ba5c31717404be",
+  "etapa_actual": "P0+P1 cerradas (corrección química, perfil CN, infraestructura); P2 (insumos) pendiente",
+  "hallazgos": {
+    "3.1_imidazol_pirrolico_vs_piridinico": "CORREGIDO (1.1.7-i §3.1) - verificado A/B: piridínico -0.483 imidazole_N, pirrólico 0.0 excluido de la vía química",
+    "3.2_piridina_rechazada": "CORREGIDO (1.1.7-i §3.2) - clase pyridine_N, d_N elemental 2.20 A (fallback documentado)",
+    "3.3_azufre_thiol_incondicional": "CORREGIDO (1.1.7-i §3.3) - S de S=O es other_S; thiol_S solo tiol/tiolato/tioéter",
+    "3.4_o_de_so_hereda_carbonyl": "CORREGIDO (1.1.7-i §3.4) - sulfoxide_O / sulfone_O con d_O elemental; sin slots d_class",
+    "4_perfil_cn_vs_motor": "CORREGIDO (1.1.7-i §4) - metal_cn_shell_weight_compact en el perfil; <=1e-9 relativo en barrido 2.15-3.10 A",
+    "5.1_version_triple": "CORREGIDO (1.1.7-i §5.1) - VERSION + version.h; banner 'Vina-Ion-Manganeso 1.1.7-dev'",
+    "5.2_ctest_incompleto": "CORREGIDO (1.1.7-i §5.2) - 18 categorías; SKIP = exit 77",
+    "5.3_dependencias_headers": "CORREGIDO (1.1.7-i §5.3) - -MMD -MP con recarga de .d",
+    "test_carbonyl_muerto": "CORREGIDO (1.1.7-i §14.1) - rescatado, fixture válido, integrado a chemistry_first",
+    "core_dump_en_zip": "RESUELTO - el repositorio nace limpio (ver MANIFIESTO_LINEA_BASE.md)"
+  },
+  "tests": {
+    "runner": "17 PASS / 0 FAIL / 0 SKIP",
+    "ctest": "18 categorías registradas (energy_accounting, metal_gradient, final_score_metal, unparametrized_metal, cn_detection, metal_profile, multi_site_profile, donor_chemistry, taxonomy_geometry, f6_class_targets, regression_no_metal, chain_filter, chemistry_first, imidazole_ab, so_chemistry, profile_cn_consistency, donor_element_matrix)",
+    "regresion_convencional": "BYTE_IDENTICAL vs AutoDock Vina 1.2.7 oficial (PASS real con VINA_REFERENCE_BIN)",
+    "demostracion_14_1": "los 4 tests nuevos + chemistry_first actualizado FALLAN contra el binario 1.1.7-dev sin corregir y PASAN contra el corregido"
+  },
+  "bloqueos_activos": [
+    "I5-I12 (insumos F6): campaign.json, metrics3.json, m8_full.json, logs, manifiesto de 13 sistemas, PDB originales, ligandos SDF/MOL, descriptores SMILES, correspondencias, MESPEUS 2024 dump, MN.csv, referencias Harding, configuraciones de campaña, f6_fetch_ligsmiles.py"
+  ],
+  "decision_pesos": "sin cambios: 1.2/0.5/1.0 (la adopción de 1.44 sigue pendiente y NO se decide ajustando química - §9 del plan V2)",
+  "ultima_etapa_cerrada": "P0+P1 del plan maestro V2 (2026-12-06)",
+  "siguiente_accion": "P2: recuperar I5-I12 o ejecutar la vía F6b autorizada (§6.4) - benchmark reconstruido desde fuentes públicas con registro de procedencia",
+  "sesiones": [
+    {
+      "fecha": "2026-12-06",
+      "accion": "Verificación independiente + parches P0/P1 + suite completa + repositorio independiente listo para GitHub",
+      "resultado": "17/17 PASS + BYTE_IDENTICAL; defectos 3.1-3.4, 4, 5.1-5.3 corregidos y demostrados"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+cff-version: 1.2.0
+message: "If you use Vina-Ion-Metal, please cite it, its predecessor VinaMetal, and the AutoDock Vina / AutoDock 4 foundations listed in the references."
+title: Vina-Ion-Metal
+type: software
+version: 1.0.0
+date-released: "2026-10-21"
+license: Apache-2.0
+repository-code: "https://github.com/cristhianyaranganana-arch/Vina-Ion-Metal"
+keywords:
+  - molecular docking
+  - metalloprotein
+  - metal coordination
+  - AutoDock Vina
+  - C++
+authors:
+  - name: "Christian Yaranga Nana"
+    email: cristhianyaranganana@gmail.com
+    orcid: "https://orcid.org/0009-0000-5539-0526"
+    affiliation: "Universidad Norbert Wiener"
+abstract: >-
+  Vina-Ion-Metal is a fork of AutoDock Vina 1.2.7 that integrates AutoDock 4
+  metal coordination physics into the native scoring function: metal-specific
+  12-6 van der Waals terms, a differentiable coordination-number penalty with
+  lenient/strict regimes and a bounded geometry bonus, all with analytic
+  gradients. It detects the coordination sites already occupied by the rigid
+  receptor (with typing-independent geometric diagnostics) and adjusts the
+  ligand coordination-number target automatically, and ships a robust
+  receptor-preparation pipeline that types Cu2+/Ni2+ ions which Meeko cannot
+  emit. It is the corrected successor of VinaMetal 1.0.0, fixing the 16
+  problems identified by the 2026 technical audit. The tool is designed as a
+  mechanistic pose filter for metalloenzyme docking, not as an affinity
+  predictor; its metal scoring weights are provisional heuristics pending a
+  calibration benchmark.
+references:
+  - type: article
+    title: "AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading"
+    authors:
+      - family-names: Trott
+        given-names: Oleg
+      - family-names: Olson
+        given-names: Arthur J.
+    journal: Journal of Computational Chemistry
+    volume: 31
+    issue: 2
+    start: 455
+    end: 461
+    year: 2010
+    doi: "10.1002/jcc.21334"
+  - type: article
+    title: "AutoDock Vina 1.2.0: New Docking Methods, Expanded Force Field, and Python Bindings"
+    authors:
+      - family-names: Eberhardt
+        given-names: Jerome
+      - family-names: Santos-Martins
+        given-names: Diogo
+      - family-names: Tillack
+        given-names: Andreas F.
+      - family-names: Forli
+        given-names: Stefano
+    journal: Journal of Chemical Information and Modeling
+    volume: 61
+    issue: 8
+    start: 3891
+    end: 3898
+    year: 2021
+    doi: "10.1021/acs.jcim.1c00203"
+  - type: article
+    title: "AutoDock4Zn: An Improved AutoDock Force Field for Small-Molecule Docking to Zinc Metalloproteins"
+    authors:
+      - family-names: Santos-Martins
+        given-names: Diogo
+      - family-names: Forli
+        given-names: Stefano
+      - family-names: Ramos
+        given-names: Maria J.
+      - family-names: Olson
+        given-names: Arthur J.
+    journal: Journal of Chemical Information and Modeling
+    volume: 54
+    issue: 8
+    start: 2371
+    end: 2379
+    year: 2014
+    doi: "10.1021/ci500209e"
+  - type: article
+    title: "Geometry of metal-ligand interactions in proteins"
+    authors:
+      - family-names: Harding
+        given-names: Marjorie M.
+    journal: Acta Crystallographica Section D
+    volume: 57
+    issue: 3
+    start: 401
+    end: 411
+    year: 2001
+    doi: "10.1107/S0907444900019168"
+  # NOTE: add the Zenodo DOI of the first Vina-Ion-Metal release under
+  # `identifiers` once it is minted (the VinaMetal DOI below belongs to the
+  # predecessor and must NOT be reused):
+  # identifiers:
+  #   - type: doi
+  #     value: 10.5281/zenodo.XXXXXXX

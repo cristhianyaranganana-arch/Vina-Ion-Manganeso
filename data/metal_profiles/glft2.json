@@ -1,0 +1,48 @@
+{
+  "_comment": "Vina-Ion-Metal reference metal-site profile for GlfT2 (galactofuranosyltransferase 2, Mycobacterium tuberculosis). Residue numbering follows PDB entry 4FIY chain A. Adjust chain/resnum to the numbering of the structure you actually use: the engine matches sites by element + chain + residue number and validates each expected residue against the receptor records at load time.",
+  "sites": [
+    {
+      "element": "Mn",
+      "chain": "A",
+      "resnum": "702",
+      "resname": "MN",
+      "description": "GlfT2 catalytic Mn2+ site (PDB 4FIY chain A)",
+      "source_pdb": "4FIY",
+      "notes": "Crystal coordination in 4FIY: Asp256 (OD2, 1.9 A), Asp258 (OD1/OD2, 2.85/2.90 A), His396 (NE2, 2.49 A); the UDP alpha/beta phosphate oxygens (O1A 2.89 A, O1B 2.79 A in the crystal) complete the octahedral sphere. Asp372 is the catalytic residue and must NOT be assigned a coordinating role. Verify species, construct, mutations, chain and numbering of the structure in use before treating this profile as authoritative.",
+      "ideal_cn": 6,
+      "geometry": "octahedral",
+      "cn_cutoff": 3.1,
+      "include_waters_in_target": true,
+      "expected_residues": [
+        {
+          "resname": "ASP",
+          "resnum": "256",
+          "chain": "A",
+          "role": "coordinating",
+          "note": "OD2 coordinates Mn2+ in 4FIY"
+        },
+        {
+          "resname": "ASP",
+          "resnum": "258",
+          "chain": "A",
+          "role": "coordinating",
+          "note": "bidentate OD1/OD2 coordination in 4FIY"
+        },
+        {
+          "resname": "HIS",
+          "resnum": "396",
+          "chain": "A",
+          "role": "coordinating",
+          "note": "NE2 coordination; the protonation state affects the XS typing (N_D vs N_P) but the residue chemistry is a donor either way"
+        },
+        {
+          "resname": "ASP",
+          "resnum": "372",
+          "chain": "A",
+          "role": "catalytic",
+          "note": "catalytic residue independent of the metal coordination sphere; the engine reports it but does not count it as a metal donor unless the structure places it inside the shell"
+        }
+      ]
+    }
+  ]
+}

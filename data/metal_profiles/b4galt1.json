@@ -1,0 +1,42 @@
+{
+  "_comment": "Vina-Ion-Metal reference metal-site profile for human beta-1,4-galactosyltransferase 1 (B4GalT1, UniProt P15291). WARNING ON NUMBERING: B4GalT1 structures use several numbering conventions. Published analyses of the bovine catalytic domain describe the Mn2+ coordinated by Asp254/His344 plus waters; human-structure numbering commonly places these as His343, Asp248 and Asp250, with Met340 adjacent to the site. Some entries are mutants (e.g. M344H/M340H engineered to strengthen metal binding) or non-human orthologs. The residue numbers below follow the numbering given by the project's reference structures and MUST be re-mapped to the residue numbers of the exact PDB entry used (species, construct, mutations, chain, metal occupancy and conformation verified first). The engine validates every expected residue against the actual receptor records and reports mismatches instead of silently assuming them.",
+  "sites": [
+    {
+      "element": "Mn",
+      "description": "B4GalT1 catalytic Mn2+ site (human numbering: His343, Asp248, Asp250; Met340 near the site)",
+      "source_pdb": "verify per structure",
+      "notes": "The Mn2+ is coordinated by the imidazole of His343, carboxylate(s) of Asp248/Asp250 and water molecules; the UDP/UDP-Gal phosphate oxygens participate in the sphere in the donor-substrate complexes. Met340 is near the metal in the wild-type enzyme and is mutated to His in engineered variants with enhanced metal affinity: if your structure is an M340H/M344H mutant, map the coordinating histidine accordingly. Waters are labile: whether they count toward the CN target is configurable (include_waters_in_target).",
+      "ideal_cn": 6,
+      "geometry": "octahedral",
+      "cn_cutoff": 3.1,
+      "include_waters_in_target": false,
+      "ligand_cn_target": -1,
+      "expected_residues": [
+        {
+          "resname": "HIS",
+          "resnum": "343",
+          "role": "coordinating",
+          "note": "imidazole N coordination; protonation-dependent XS typing, residue chemistry is a donor"
+        },
+        {
+          "resname": "ASP",
+          "resnum": "248",
+          "role": "coordinating",
+          "note": "carboxylate coordination"
+        },
+        {
+          "resname": "ASP",
+          "resnum": "250",
+          "role": "coordinating",
+          "note": "carboxylate coordination"
+        },
+        {
+          "resname": "MET",
+          "resnum": "340",
+          "role": "near",
+          "note": "wild-type Met340 lies close to the site without coordinating Mn2+ (S is a weak, class-excluded donor); mutated to His in engineered high-affinity variants - verify which one your structure contains"
+        }
+      ]
+    }
+  ]
+}

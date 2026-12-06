@@ -1,0 +1,200 @@
+/*
+
+  Vina-Ion-Metal - metal_parameters module
+
+  Copyright (c) 2026, Vina-Ion-Metal developers
+  Based on VinaMetal (Copyright (c) 2024-2026, Christian Yaranga Nana)
+  and AutoDock Vina (Copyright (c) 2006-2010, The Scripps Research Institute)
+  Licensed under the Apache License, Version 2.0.
+
+  Metal ion parameter table for coordination-aware docking.
+  Physics ported from AutoDock 4 (AD4.1_bound.dat) and Harding (Acta Cryst. D).
+
+*/
+
+#ifndef VINA_METAL_PARAMETERS_H
+#define VINA_METAL_PARAMETERS_H
+
+#include <string>
+#include <vector>
+#include <map>
+#include "common.h"
+#include "atom_constants.h"
+
+// Preferred coordination geometries (O3c)
+enum metal_geometry {
+    METAL_GEOM_TETRAHEDRAL   = 0,
+    METAL_GEOM_OCTAHEDRAL    = 1,
+    METAL_GEOM_SQUARE_PLANAR = 2
+};
+
+// Ideal inter-ligand angles (degrees) per geometry
+inline void metal_geometry_ideal_angles(metal_geometry g, flv& angles) {
+    angles.clear();
+    switch (g) {
+        case METAL_GEOM_TETRAHEDRAL:
+            angles.push_back(109.47);
+            break;
+        case METAL_GEOM_OCTAHEDRAL:
+        case METAL_GEOM_SQUARE_PLANAR:
+            angles.push_back(90.0);
+            angles.push_back(180.0);
+            break;
+    }
+}
+
+inline std::string metal_geometry_name(metal_geometry g) {
+    switch (g) {
+        case METAL_GEOM_TETRAHEDRAL:   return "tetrahedral";
+        case METAL_GEOM_OCTAHEDRAL:    return "octahedral";
+        case METAL_GEOM_SQUARE_PLANAR: return "square-planar";
+    }
+    return "unknown";
+}
+
+struct metal_ion {
+    std::string name;          // e.g. "Zn2+"
+    std::string element;       // e.g. "Zn"
+    sz ad_type;                // AD_TYPE_* of the receptor PDBQT atom (AD_TYPE_SIZE if unused)
+    // --- AD4 atomic parameters (ported verbatim from AD4.1_bound.dat when available) ---
+    fl Rii;                    // sum of vdW radii of two like atoms (Angstrom)
+    fl epsii;                  // vdW well depth (kcal/mol)
+    fl vol;                    // atomic solvation volume (Angstrom^3)
+    fl solpar;                 // atomic solvation parameter
+    // --- coordination model (Harding, Acta Cryst. D 2001/2006 + user-tunable) ---
+    int formal_charge;
+    int ideal_cn;              // ideal coordination number
+    metal_geometry geometry;
+    fl d_N;                    // mean metal-donor distance to N (Angstrom)
+    fl d_O;                    // mean metal-donor distance to O (Angstrom)
+    fl d_S;                    // mean metal-donor distance to S (Angstrom)
+    // F6: ion-level per-donor-class target distances (Angstrom). -1 = use the
+    // element-level d_N/d_O/d_S. Populated ONLY for Mn2+ (2026-11-28), from
+    // the class target table of the MESPEUS 2024 database dump (Lin et al.,
+    // NAR 52:D483; target = observed - reported difference, recovered with
+    // scripts/f6_mn_stats.py): carboxylate_O 2.15 (n=32k), imidazole_N 2.21
+    // (n=14k), water_O 2.19 (n=17k), phosphate_O 2.15, hydroxyl_O 2.17,
+    // carbonyl_O 2.15, thiol_S 2.35. Line of provenance: Harding, Acta Cryst.
+    // D62 (2006) 678-682 target-distance tables as applied by MESPEUS.
+    // DO NOT invent values for the other ions: they stay at -1.
+    fl d_class[7];             // [carboxylate_O, imidazole_N, water_O,
+                               //  phosphate_O, hydroxyl_O, carbonyl_O, thiol_S]
+    // 1.1.7-h (hallazgo H, §6.2): backbone carbonyl target, MESPEUS 2.19 A
+    // (n=1830) - separate statistic from the side-chain amide carbonyl.
+    fl d_class_backbone_carbonyl;
+    fl cn_cutoff;              // coordination shell radius (Angstrom)
+    fl geom_bonus_max;         // max geometric bonus per donor pair (kcal/mol), bounded
+    // TODO(AD4Zn): port directional Zn parameters from the upstream AutoDock
+    // repository AD4Zn.dat (nbp_r_eps, TZ/ZA pseudoatoms) for Zn2+.
+    // Vina-Ion-Metal (audit #8): the stale local copy of "AD4Zn.dat" that
+    // shipped with VinaMetal 1.0.0 was removed; it was a mislabeled copy of
+    // AD4.1_bound.dat, not the real AD4Zn parameter set.
+
+    fl radius() const { return Rii * 0.5; } // AD4 convention: Rii is the like-pair sum
+};
+
+// ---------------------------------------------------------------------------
+// Vina-Ion-Metal: per-site metal profiles (enzyme-specific configuration).
+// Sites are matched against the actual receptor records (element, chain,
+// residue number) so nothing is hard-coded to universal residue numbers:
+// each experimental structure maps its own numbering into the profile.
+// ---------------------------------------------------------------------------
+struct metal_site_residue {
+    std::string chain;   // "" = any
+    std::string resnum;  // kept as string to preserve insertion codes, "" = any
+    std::string resname; // e.g. "ASP"; "" = any
+    std::string role;    // "coordinating" | "catalytic" | "near" (informational)
+    std::string note;    // free text, carried into reports
+};
+
+struct metal_site_profile {
+    bool match_element(const std::string& el) const { return element == el; }
+
+    std::string element;      // "Mn", "Zn", ... (required for matching)
+    std::string chain;        // optional discriminator
+    std::string resnum;       // optional discriminator (residue number of the ion)
+    std::string resname;      // optional discriminator
+
+    // informational provenance (reported, never used for physics)
+    std::string description;
+    std::string source_pdb;
+    std::string notes;
+
+    // physics overrides (use the built-in ion values when not set)
+    int   ideal_cn;           // -1 = use ion default
+    metal_geometry geometry; // METAL_GEOM_TETRAHEDRAL/-1 marker below
+    fl    cn_cutoff;          // -1 = use ion default
+    bool  include_waters_in_target; // waters count toward the CN target (default true)
+    int   ligand_cn_target;   // -1 = automatic (ideal - receptor occupancy);
+                              // >= 0 = explicit per-site ligand CN target
+    bool  explicit_geometry;  // whether 'geometry' was set in the profile
+
+    // per-donor-class target distance overrides (A); -1 = use element default
+    fl d_carboxylate_O;
+    fl d_imidazole_N;
+    fl d_water_O;
+    fl d_phosphate_O;
+    fl d_hydroxyl_O;
+    fl d_carbonyl_O;
+    fl d_carbonyl_backbone_O;  // 1.1.7-h: backbone carbonyl target (MESPEUS 2.19, n=1830)
+    fl d_thiol_S;
+
+    std::vector<metal_site_residue> expected_residues; // validation list
+
+    metal_site_profile()
+        : ideal_cn(-1), geometry(METAL_GEOM_TETRAHEDRAL), cn_cutoff(-1),
+          include_waters_in_target(true), ligand_cn_target(-1),
+          explicit_geometry(false),
+          d_carboxylate_O(-1), d_imidazole_N(-1), d_water_O(-1),
+          d_phosphate_O(-1), d_hydroxyl_O(-1), d_carbonyl_O(-1), d_carbonyl_backbone_O(-1), d_thiol_S(-1) {}
+};
+
+struct metal_parameters {
+    metal_parameters(); // loads the built-in table (AD4.1_bound.dat + Harding)
+
+    void load_json(const std::string& path); // per-ion override, --metal_params
+
+    // Vina-Ion-Metal: per-site profile file (--metal_profile). Returns the
+    // number of loaded site entries; warnings are printed for malformed ones.
+    sz load_site_profiles(const std::string& path, std::string& error);
+
+    sz size() const { return ions.size(); }
+    const metal_ion& ion(sz i) const { return ions[i]; }
+
+    // Oxidation-state selection for elements with multiple entries (Fe2+/Fe3+).
+    // PDBQT does not encode oxidation states, so the user must declare them;
+    // the default is the +2 state.
+    void set_oxidation_state(const std::string& element, int state) { m_oxidation[element] = state; }
+    int get_oxidation_state(const std::string& element) const {
+        std::map<std::string, int>::const_iterator it = m_oxidation.find(element);
+        return (it == m_oxidation.end()) ? 0 : it->second;
+    }
+
+    // Receptor atom (el == EL_TYPE_Met) -> ion index, or ions.size() if not parametrized.
+    // ad_type is authoritative for Mg/Mn/Zn/Ca/Fe/Cu/Ni; the oxidation state map
+    // selects among entries of the same element (Fe=2/3).
+    sz index_for_ad_type(sz ad_type) const;
+    bool has_oxidation_choice(const std::string& element) const; // elements with >1 entry
+
+    // Vina-Ion-Metal (audit #6/#7): strict --metal_oxidation validation support.
+    bool knows_element(const std::string& element) const;          // element in the table?
+    std::vector<int> oxidation_states_for(const std::string& element) const; // e.g. Fe -> {2,3}
+    // Exact entry for the requested state, or ions.size() if none exists
+    // (fallback diagnostic in Vina::check_receptor_metals).
+    sz index_for_ad_type_with_state(sz ad_type, int state) const;
+
+    // Vina-Ion-Metal: site profiles, matched by element (+chain/resnum when given)
+    const std::vector<metal_site_profile>& site_profiles() const { return m_site_profiles; }
+    const metal_site_profile* find_site_profile(const std::string& element,
+                                                 const std::string& chain,
+                                                 const std::string& resnum) const;
+
+    std::vector<metal_ion> ions;
+
+private:
+    void add_defaults();
+    std::map<std::string, int> m_oxidation;
+    std::vector<metal_site_profile> m_site_profiles;
+};
+
+#endif
