@@ -17,7 +17,12 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BIN = os.path.join(ROOT, "build_sandbox", "vina")
+# Binary: argv[1] if given (CTest passes $<TARGET_FILE:vina>; the local runner
+# passes an explicit path), else the repo's direct-g++ sandbox build.
+BIN = (sys.argv[1] if len(sys.argv) > 1
+       else os.path.join(ROOT, "build_sandbox", "vina"))
+if len(sys.argv) > 1:
+    sys.argv = [sys.argv[0]]  # main() takes no further arguments
 
 RECEPTOR = """ATOM      1  MN  MN  A 701       0.000   0.000   0.000  1.00  0.00    +2.000 Mn
 ATOM      2  OD1 ASP A 256       2.150   0.000   0.000  1.00  0.00    -0.500 OA
