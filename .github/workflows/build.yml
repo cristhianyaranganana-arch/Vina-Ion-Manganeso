@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Set version (single source: the VERSION file, §5.1)
+      - name: "Set version (single source: the VERSION file, §5.1)"
         shell: bash
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
