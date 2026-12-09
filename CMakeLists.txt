@@ -40,8 +40,10 @@ if(BOOST_STATIC AND NOT DEFINED Boost_USE_STATIC_LIBS)
     set(Boost_USE_STATIC_LIBS ON)
 endif()
 
+# Vina-Ion-Manganeso (CI fix): "system" removed from Boost COMPONENTS —
+# boost_system is header-only since Boost 1.69 and is no longer shipped as a
+# separate library by Boost >= 1.90 / recent libboost-all-dev packages.
 find_package(Boost 1.65 QUIET COMPONENTS
-    system
     thread
     serialization
     filesystem
@@ -56,7 +58,6 @@ if(NOT Boost_FOUND AND BOOST_STATIC)
     unset(Boost_LIBRARIES CACHE)
     unset(Boost_INCLUDE_DIRS CACHE)
     find_package(Boost 1.65 REQUIRED COMPONENTS
-        system
         thread
         serialization
         filesystem
@@ -64,7 +65,6 @@ if(NOT Boost_FOUND AND BOOST_STATIC)
     )
 elseif(NOT Boost_FOUND)
     find_package(Boost 1.65 REQUIRED COMPONENTS
-        system
         thread
         serialization
         filesystem
